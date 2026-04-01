@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e8e8f0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111118;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a3a;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6c63ff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-sounza-accent hover:bg-sounza-accent-hover text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-sounza-muted hover:text-sounza-text hover:bg-sounza-card px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-sounza-card border border-sounza-border rounded-xl p-4;
+  }
+
+  .input-field {
+    @apply bg-sounza-surface border border-sounza-border text-sounza-text placeholder-sounza-muted rounded-lg px-4 py-3 w-full focus:outline-none focus:border-sounza-accent transition-colors duration-200;
+  }
+
+  .song-row {
+    @apply flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-sounza-card cursor-pointer transition-all duration-150 group;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sounza-muted hover:text-sounza-text hover:bg-sounza-card transition-all duration-200 font-medium;
+  }
+
+  .nav-link.active {
+    @apply text-sounza-text bg-sounza-card;
+  }
+}
+
+/* Equalizer animation bars */
+.equalizer-bar {
+  width: 3px;
+  border-radius: 2px;
+  background-color: #6c63ff;
+  animation: equalizer 1.2s ease-in-out infinite;
+}
+
+.equalizer-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.equalizer-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Progress bar custom styles */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  background: #2a2a3a;
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #6c63ff;
+  margin-top: -5px;
+  transition: transform 0.1s;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(17, 17, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(42, 42, 58, 0.8);
+}
